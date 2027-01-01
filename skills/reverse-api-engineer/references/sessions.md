@@ -10,9 +10,12 @@ Headed `chrome-mcp` requires Chrome 146+ running with auto-connect enabled at `c
 
 The generated client will need the same auth. Make sure it reads cookies or tokens from the environment or a file the user controls, never from values hardcoded out of the capture.
 
-## When the agent cannot get through
+## When the site requires human verification
 
-Captchas, 2FA, device checks and aggressive bot detection can stop agent mode. Do not try to bypass them. Instead, ask the user to capture the flow themselves:
+A login, CAPTCHA, 2FA, or device check can pause agent mode, but it does not have to end the run:
+
+- With `chrome-mcp`, keep the user's own headed Chrome open and ask them to complete the human step. Continue capturing after they confirm.
+- With `--headless`, `auto`, or `agent-browser`, do not attempt to solve the challenge or bypass the login. Ask the user to complete it in their own Chrome or switch to manual mode:
 
 1. The user runs `reverse-api-engineer` in a terminal, switches to `manual` mode with Shift+Tab, and enters the goal.
 2. A browser opens. The user logs in and performs the task, then closes the browser.

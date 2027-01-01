@@ -7,7 +7,10 @@ For this provider your integration surface is:
 
 **Core principle:** The generated scripts must work immediately with zero user effort. The credentials, cookies, tokens and session data you discover go in a `.env` file beside the client, which loads it (see the language instructions below), never in the code itself. No manual setup required. If you observe a token refresh, cookie renewal, or login flow in the traffic, implement automatic re-authentication so the script doesn't go stale.
 
-**HTTP requests:** If the site blocks a plain HTTP client, follow the bot detection guidance in the language instructions below. Only use full browser automation as a last resort. A box to tick or a puzzle that checks for a person is theirs: never click or solve one, stop there and report it.
+**Login and human checks:** A login, 2FA prompt, device check, or CAPTCHA is not a reason to abandon the capture:
+- In the user's own headed Chrome, leave the tab open and ask the user to complete the human step. When they confirm, continue browsing and capture the authenticated traffic.
+- In a separate or headless browser, ask the user to switch to manual capture or sign in from their own Chrome, then continue only after the human step is complete.
+- Never guess passwords, copy credentials into prompts, or automate a CAPTCHA/2FA challenge. Human verification must be performed by the authorized user.
 
 ## Code generation
 
